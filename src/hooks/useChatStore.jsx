@@ -30,7 +30,7 @@ export const ChatProvider = ({ children }) => {
     const id = `chat_${Date.now()}`;
     const newSession = {
       id,
-      title: `Chat ${sessions.length + 1}`,
+      title: "New Chat",
       qaPairs: [],
       createdAt: new Date().toISOString(),
     };
@@ -42,8 +42,12 @@ export const ChatProvider = ({ children }) => {
   const addQAPair = (sessionId, question, answer) => {
     setSessions(prev => prev.map(session => {
       if (session.id === sessionId) {
+        const isFirstMessage = session.qaPairs.length === 0;
+        const truncatedTitle = question.length > 30 ? question.substring(0, 30) + "..." : question;
+        
         return {
           ...session,
+          title: isFirstMessage ? truncatedTitle : session.title,
           qaPairs: [...session.qaPairs, {
             id: `qa_${Date.now()}`,
             question,
